@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beloved Sapna 💕</title>
+    <meta name="description" content="A romantic Valentine's message for Sapna from Piyush">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Music Player -->
+    <div class="music-control" id="music-toggle">
+        <div class="music-icon">🎵</div>
+        <div class="music-wave">
+            <span></span><span></span><span></span>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="romantic-music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- Floating Emojis -->
+    <div class="floating-emojis">
+        <span class="emoji" style="--delay: 0s; --duration: 8s; --x: 10%;">💕</span>
+        <span class="emoji" style="--delay: 1s; --duration: 10s; --x: 20%;">❤️</span>
+        <span class="emoji" style="--delay: 2s; --duration: 9s; --x: 30%;">💖</span>
+        <span class="emoji" style="--delay: 0.5s; --duration: 11s; --x: 40%;">🌹</span>
+        <span class="emoji" style="--delay: 1.5s; --duration: 8s; --x: 50%;">💝</span>
+        <span class="emoji" style="--delay: 2.5s; --duration: 10s; --x: 60%;">💗</span>
+        <span class="emoji" style="--delay: 0.8s; --duration: 9s; --x: 70%;">😘</span>
+        <span class="emoji" style="--delay: 1.8s; --duration: 11s; --x: 80%;">💘</span>
+        <span class="emoji" style="--delay: 2.8s; --duration: 8s; --x: 90%;">✨</span>
+        <span class="emoji" style="--delay: 3s; --duration: 10s; --x: 15%;">💑</span>
+        <span class="emoji" style="--delay: 3.5s; --duration: 9s; --x: 25%;">🥰</span>
+        <span class="emoji" style="--delay: 4s; --duration: 11s; --x: 35%;">💋</span>
+        <span class="emoji" style="--delay: 4.5s; --duration: 8s; --x: 45%;">🌺</span>
+        <span class="emoji" style="--delay: 5s; --duration: 10s; --x: 55%;">💞</span>
+        <span class="emoji" style="--delay: 5.5s; --duration: 9s; --x: 65%;">🎀</span>
+        <span class="emoji" style="--delay: 6s; --duration: 11s; --x: 75%;">🌸</span>
+        <span class="emoji" style="--delay: 6.5s; --duration: 8s; --x: 85%;">💟</span>
+        <span class="emoji" style="--delay: 7s; --duration: 10s; --x: 95%;">🦋</span>
+    </div>
+
+    <!-- Love Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Initial Screen -->
+        <div class="animated-hearts-bg">
+            <div class="big-heart" style="--i: 1;">❤️</div>
+            <div class="big-heart" style="--i: 2;">💕</div>
+            <div class="big-heart" style="--i: 3;">💖</div>
+        </div>
+        <div id="initial-screen" class="screen active">
+            <div class="heart-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M50,90 C50,90 10,60 10,35 C10,20 20,10 32.5,10 C40,10 47.5,15 50,22.5 C52.5,15 60,10 67.5,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z"
+                        fill="url(#heart-gradient)" class="beating-heart" />
+                    <defs>
+                        <linearGradient id="heart-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff758f;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="main-title">For Someone Special</h1>
+            <p class="subtitle">A message from the heart</p>
+            <div class="emoji-row">
+                <span class="pulse-emoji">💕</span>
+                <span class="pulse-emoji" style="animation-delay: 0.2s;">❤️</span>
+                <span class="pulse-emoji" style="animation-delay: 0.4s;">💕</span>
+            </div>
+            <button id="start-btn" class="romantic-btn">Open My Heart 💕</button>
+        </div>
+
+        <!-- Letter Screen -->
+        <div id="letter-screen" class="screen">
+            <div class="letter-container">
+                <div class="envelope-wrapper">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="letter">
+                            <div class="letter-content">
+                                <h2 class="letter-title">My Dearest Sapna,</h2>
+                                <div class="letter-text">
+                                    <p>I know I've hurt you, and words cannot express how sorry I am. Every moment
+                                        without your smile feels incomplete.</p>
+
+                                    <p>You are the light in my darkest days, the melody in my silence, and the beat of
+                                        my heart. Without you, everything loses its color.</p>
+
+                                    <p>I promise to be better, to listen more, to cherish every moment we share. You
+                                        mean the world to me, and I can't imagine my life without you.</p>
+
+                                    <p>Please forgive me. Let's make new memories together, filled with love, laughter,
+                                        and understanding.</p>
+
+                                    <p class="letter-signature">Forever yours,<br><span
+                                            class="signature-name">Piyush</span> 💕</p>
+                                    <div class="letter-emojis">
+                                        <span>🌹</span><span>💖</span><span>🌹</span><span>💖</span><span>🌹</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="next-btn" class="romantic-btn">Continue 💖</button>
+            </div>
+        </div>
+
+        <!-- Love Screen -->
+        <div id="love-screen" class="screen">
+            <div class="love-content">
+                <div class="names-container">
+                    <div class="name-box fade-in-up" style="animation-delay: 0.2s">
+                        <span class="name">Piyush</span>
+                    </div>
+                    <div class="plus-sign fade-in-up" style="animation-delay: 0.4s">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M50,90 C50,90 10,60 10,35 C10,20 20,10 32.5,10 C40,10 47.5,15 50,22.5 C52.5,15 60,10 67.5,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z"
+                                fill="url(#heart-gradient2)" />
+                            <defs>
+                                <linearGradient id="heart-gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ff758f;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="name-box fade-in-up" style="animation-delay: 0.6s">
+                        <span class="name">Sapna</span>
+                    </div>
+                </div>
+
+                <div class="equals-sign fade-in-up" style="animation-delay: 0.8s">=</div>
+
+                <div class="combined-name fade-in-up" style="animation-delay: 1s">
+                    <h1 class="piyuna">Piyuna</h1>
+                    <p class="forever">Forever & Always</p>
+                    <div class="rotating-emojis">
+                        <span class="rotating-emoji" style="--i: 0;">💕</span>
+                        <span class="rotating-emoji" style="--i: 1;">❤️</span>
+                        <span class="rotating-emoji" style="--i: 2;">💖</span>
+                        <span class="rotating-emoji" style="--i: 3;">💝</span>
+                        <span class="rotating-emoji" style="--i: 4;">💗</span>
+                        <span class="rotating-emoji" style="--i: 5;">💘</span>
+                    </div>
+                </div>
+
+                <div class="love-messages fade-in-up" style="animation-delay: 1.2s">
+                    <div class="message-card">
+                        <div class="message-icon">💕</div>
+                        <p>My love for you grows stronger every day</p>
+                    </div>
+                    <div class="message-card">
+                        <div class="message-icon">🌹</div>
+                        <p>You are my today and all of my tomorrows</p>
+                    </div>
+                    <div class="message-card">
+                        <div class="message-icon">✨</div>
+                        <p>Together we create our own magic</p>
+                    </div>
+                </div>
+
+                <button id="final-btn" class="romantic-btn fade-in-up" style="animation-delay: 1.4s">See Our Memories
+                    📸</button>
+            </div>
+        </div>
+
+        <!-- Memories Screen -->
+        <div id="memories-screen" class="screen">
+            <div class="memories-content">
+                <h1 class="section-title">Our Sweetest Moments</h1>
+                <div class="memory-grid">
+                    <div class="memory-card" style="--i: 1">
+                        <div class="memory-img-placeholder">❤️</div>
+                        <p>Our First Date</p>
+                    </div>
+                    <div class="memory-card" style="--i: 2">
+                        <div class="memory-img-placeholder">✨</div>
+                        <p>That Beautiful Smile</p>
+                    </div>
+                    <div class="memory-card" style="--i: 3">
+                        <div class="memory-img-placeholder">🌹</div>
+                        <p>Special Memories</p>
+                    </div>
+                </div>
+
+                <div class="reasons-section">
+                    <h2 class="reasons-title">Why You Are My Everything...</h2>
+                    <p class="reasons-subtitle">(Click the hearts to see)</p>
+                    <div class="interactive-hearts">
+                        <div class="reason-heart" data-reason="Your beautiful heart that cares for everyone.">💖</div>
+                        <div class="reason-heart" data-reason="The way you laugh at my silly jokes.">💕</div>
+                        <div class="reason-heart" data-reason="How you make me a better person every day.">💝</div>
+                        <div class="reason-heart" data-reason="Your eyes that sparkle like the stars.">💗</div>
+                        <div class="reason-heart" data-reason="The sweet way you say my name.">💓</div>
+                    </div>
+                    <div id="reason-display" class="reason-text-box">Tap a heart to see...</div>
+                </div>
+
+                <button id="to-promises-btn" class="romantic-btn">See My Promise 💝</button>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div id="final-screen" class="screen">
+            <div class="final-content">
+                <div class="heart-burst">
+                    <div class="burst-heart" style="--i: 0"></div>
+                    <div class="burst-heart" style="--i: 1"></div>
+                    <div class="burst-heart" style="--i: 2"></div>
+                    <div class="burst-heart" style="--i: 3"></div>
+                    <div class="burst-heart" style="--i: 4"></div>
+                    <div class="burst-heart" style="--i: 5"></div>
+                    <div class="burst-heart" style="--i: 6"></div>
+                    <div class="burst-heart" style="--i: 7"></div>
+                </div>
+
+                <h1 class="final-title">I Promise...</h1>
+
+                <div class="promises-container">
+                    <div class="promise-item" style="animation-delay: 0.2s">
+                        <span class="promise-number">1</span>
+                        <p>To always make you smile, even on the hardest days</p>
+                    </div>
+                    <div class="promise-item" style="animation-delay: 0.4s">
+                        <span class="promise-number">2</span>
+                        <p>To listen with my heart and understand with my soul</p>
+                    </div>
+                    <div class="promise-item" style="animation-delay: 0.6s">
+                        <span class="promise-number">3</span>
+                        <p>To cherish every moment we spend together</p>
+                    </div>
+                    <div class="promise-item" style="animation-delay: 0.8s">
+                        <span class="promise-number">4</span>
+                        <p>To be your strength when you feel weak</p>
+                    </div>
+                    <div class="promise-item" style="animation-delay: 1s">
+                        <span class="promise-number">5</span>
+                        <p>To love you more with each passing day</p>
+                    </div>
+                </div>
+
+                <div class="final-message">
+                    <h2 class="question">Will you forgive me?</h2>
+                    <div class="heart-pulse">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M50,90 C50,90 10,60 10,35 C10,20 20,10 32.5,10 C40,10 47.5,15 50,22.5 C52.5,15 60,10 67.5,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z"
+                                fill="url(#heart-gradient3)" />
+                            <defs>
+                                <linearGradient id="heart-gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ff758f;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <p class="love-quote">"In all the world, there is no heart for me like yours.<br>In all the world,
+                        there is no love for you like mine."</p>
+                    <p class="signature-final">— Your Piyush 💕</p>
+                    <div class="final-emojis">
+                        <span class="bounce-emoji" style="--i: 0;">💕</span>
+                        <span class="bounce-emoji" style="--i: 1;">🌹</span>
+                        <span class="bounce-emoji" style="--i: 2;">💖</span>
+                        <span class="bounce-emoji" style="--i: 3;">😘</span>
+                        <span class="bounce-emoji" style="--i: 4;">💝</span>
+                        <span class="bounce-emoji" style="--i: 5;">✨</span>
+                        <span class="bounce-emoji" style="--i: 6;">💗</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
